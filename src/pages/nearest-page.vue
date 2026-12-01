@@ -12,7 +12,6 @@ const route = useRoute();
 const router = useRouter();
 const { getAllNames, getRankingMap } = useNamesData();
 
-
 const loading = ref(false);
 const loadError = ref<string | null>(null);
 const targetScore = ref(0.5);
@@ -23,9 +22,7 @@ const customTopN = ref(1000);
 const allNames = shallowRef<NameDataComputed[]>([]);
 const rankMap = shallowRef<Map<string, Ranks>>(new Map());
 
-
 const presetOptions = ["100", "500", "1000", "1500", "2000", "0", "custom"];
-
 
 const filteredNames = computed(() => {
   if (topN.value === 0) {
@@ -33,7 +30,6 @@ const filteredNames = computed(() => {
   }
   return getTopNames(allNames.value, "total", topN.value);
 });
-
 
 const closestNames = computed(() => {
   const names = findClosestToScore(
@@ -47,14 +43,11 @@ const closestNames = computed(() => {
   }));
 });
 
-
 let queryParamTimer: ReturnType<typeof setTimeout> | undefined;
-
 
 onBeforeUnmount(() => {
   clearTimeout(queryParamTimer);
 });
-
 
 function syncQueryParams() {
   clearTimeout(queryParamTimer);
@@ -69,16 +62,13 @@ function syncQueryParams() {
   }, 200);
 }
 
-
 const updateScore = () => {
   syncQueryParams();
 };
 
-
 const updateResultCount = () => {
   syncQueryParams();
 };
-
 
 const updatePreset = (value: string) => {
   selectedPreset.value = value;
@@ -90,7 +80,6 @@ const updatePreset = (value: string) => {
   syncQueryParams();
 };
 
-
 const updateCustomTopN = () => {
   if (customTopN.value > 0) {
     topN.value = customTopN.value;
@@ -98,12 +87,10 @@ const updateCustomTopN = () => {
   }
 };
 
-
 function applyQueryParams() {
   const queryTarget = route.query.target as string | undefined;
   const queryN = route.query.n as string | undefined;
   const queryTop = route.query.top as string | undefined;
-
 
   if (queryTarget) {
     const val = parseFloat(
@@ -114,14 +101,12 @@ function applyQueryParams() {
     }
   }
 
-
   if (queryN) {
     const val = parseInt(Array.isArray(queryN) ? queryN[0] : queryN || "0", 10);
     if (!isNaN(val) && val > 0 && val <= 1000) {
       resultCount.value = val;
     }
   }
-
 
   if (queryTop) {
     const val = parseInt(
@@ -139,7 +124,6 @@ function applyQueryParams() {
     }
   }
 }
-
 
 onMounted(async () => {
   loading.value = true;

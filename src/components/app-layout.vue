@@ -5,7 +5,6 @@ import NameSearch from "@/components/name-search.vue";
 
 const route = useRoute();
 
-
 const isActive = (path: string): boolean => route.path === path;
 </script>
 
