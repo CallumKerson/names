@@ -13,10 +13,8 @@ interface Props {
   ranks: Ranks;
 }
 
-
 const props = defineProps<Props>();
 const router = useRouter();
-
 
 function getCategoryColor(genderScore: number): string {
   if (genderScore > 0.3) {
@@ -27,7 +25,6 @@ function getCategoryColor(genderScore: number): string {
   }
   return "#F59E0B";
 }
-
 
 function goToPopularPage(rank: number, filter?: "girls" | "boys") {
   const page = Math.ceil(rank / 100);

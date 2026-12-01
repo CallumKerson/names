@@ -14,7 +14,6 @@ interface NameRow {
   ranks: Ranks;
 }
 
-
 interface Props {
   title: string;
   rows: NameRow[];
@@ -23,16 +22,13 @@ interface Props {
   highlightName?: string;
 }
 
-
 const props = withDefaults(defineProps<Props>(), {
   highlightName: undefined,
   showRanks: true,
   startIndex: 0,
 });
 
-
 const router = useRouter();
-
 
 const rowsComputed = computed(() =>
   props.rows.map((row: NameRow) => ({
@@ -41,9 +37,7 @@ const rowsComputed = computed(() =>
   })),
 );
 
-
 const highlightedRow = ref<HTMLTableRowElement | null>(null);
-
 
 watch(highlightedRow, (el) => {
   if (el) {
@@ -52,7 +46,6 @@ watch(highlightedRow, (el) => {
     });
   }
 });
-
 
 const goToName = (name: string) => {
   router.push({ name: "lookup", params: { name: encodeURIComponent(name) } });

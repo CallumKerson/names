@@ -28,13 +28,11 @@ ChartJS.register(
   Legend,
 );
 
-
 declare module "chart.js" {
   interface TooltipPositionerMap {
     topOfChart: TooltipPositionerFunction<ChartType>;
   }
 }
-
 
 Tooltip.positioners.topOfChart = function (
   this: TooltipModel<ChartType>,
@@ -43,7 +41,6 @@ Tooltip.positioners.topOfChart = function (
 ) {
   return { x: eventPosition.x, y: this.chart.chartArea.top };
 };
-
 
 interface Props {
   title: string;
@@ -54,16 +51,13 @@ interface Props {
   gradientColor?: boolean;
 }
 
-
 const emit = defineEmits<{
   pointClick: [year: number];
 }>();
 
-
 const props = withDefaults(defineProps<Props>(), {
   color: "#F59E0B",
 });
-
 
 function handleChartClick(_event: unknown, elements: unknown[]) {
   if (Array.isArray(elements) && elements.length > 0) {
@@ -78,7 +72,6 @@ function handleChartClick(_event: unknown, elements: unknown[]) {
   }
 }
 
-
 function getTooltipAfterLabel(context: unknown): string {
   const ctx = context as Record<string, unknown>;
   const dataIndex = ctx.dataIndex as number;
@@ -92,7 +85,6 @@ function getTooltipAfterLabel(context: unknown): string {
   return "";
 }
 
-
 function getSegmentBorderColor(ctx: ScriptableContext<"line">): string {
   const datapoint = (ctx as unknown as Record<string, number>).p0DataIndex;
   if (datapoint === undefined) return "#999";
@@ -105,7 +97,6 @@ function getSegmentBorderColor(ctx: ScriptableContext<"line">): string {
   // Neutral - amber
   return "#F59E0B";
 }
-
 
 const chartData = computed<ChartData<"line">>(() => {
   const dataset: ChartDataset<"line"> = {
@@ -145,7 +136,6 @@ const chartData = computed<ChartData<"line">>(() => {
   };
 });
 
-
 function buildBaseOptions(
   title: string,
   yAxisLabel: string,
@@ -175,7 +165,6 @@ function buildBaseOptions(
     },
   };
 }
-
 
 const chartOptions = computed(() => {
   const options = buildBaseOptions(props.title, props.yAxisLabel);

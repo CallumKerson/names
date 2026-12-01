@@ -12,13 +12,11 @@ const route = useRoute();
 const router = useRouter();
 const { getName, getRankingMap, getYearlyRanks } = useNamesData();
 
-
 const loading = ref(false);
 const loadError = ref<string | null>(null);
 const nameData = ref<NameDataComputed | null>(null);
 const ranks = ref<Ranks | null>(null);
 const yearlyRanksMap = ref<Record<number, number>>({});
-
 
 function navigateToYear(year: number) {
   if (nameData.value) {
@@ -31,7 +29,6 @@ function navigateToYear(year: number) {
     });
   }
 }
-
 
 const popularityData = computed(() => {
   if (!nameData.value?.girlsYearly || !nameData.value?.boysYearly) {
@@ -61,7 +58,6 @@ const popularityData = computed(() => {
   );
 });
 
-
 const genderScoreData = computed(() => {
   if (!nameData.value?.girlsYearly || !nameData.value?.boysYearly) {
     return [];
@@ -81,15 +77,12 @@ const genderScoreData = computed(() => {
   return calculateYearlyGenderScores(girlsMap, boysMap);
 });
 
-
 const hasYearlyData = computed(() => popularityData.value.length > 0);
-
 
 const hasBothGenders = computed(() => {
   if (!nameData.value) return false;
   return nameData.value.boysTotal > 0 && nameData.value.girlsTotal > 0;
 });
-
 
 const rankDataMap = computed(() => {
   if (!yearlyRanksMap.value || Object.keys(yearlyRanksMap.value).length === 0) {
@@ -98,11 +91,9 @@ const rankDataMap = computed(() => {
   return yearlyRanksMap.value;
 });
 
-
 async function loadNameData() {
   loading.value = true;
   loadError.value = null;
-
 
   try {
     const encodedName = route.params.name;
@@ -110,18 +101,14 @@ async function loadNameData() {
       ? decodeURIComponent(encodedName[0] || "")
       : decodeURIComponent((encodedName as string) || "");
 
-
     const data = await getName(decodedName);
-
 
     if (!data) {
       loadError.value = `Name "${decodedName}" not found in dataset`;
       return;
     }
 
-
     nameData.value = data;
-
 
     // Get aggregate ranks from cached ranking map
     const rankingMap = await getRankingMap();
@@ -130,7 +117,6 @@ async function loadNameData() {
       boys: 0,
       overall: 0,
     };
-
 
     // Get yearly ranks for the chart tooltip
     yearlyRanksMap.value = await getYearlyRanks(decodedName);
@@ -141,7 +127,6 @@ async function loadNameData() {
     loading.value = false;
   }
 }
-
 
 onMounted(loadNameData);
 watch(() => route.params.name, loadNameData);

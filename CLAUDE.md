@@ -11,18 +11,21 @@ scores. The gender score ranges from -1.0 (100% masculine) to +1.0 (100% feminin
 
 ## Development Commands
 
-This project uses [mise](https://mise.jdx.dev/) for task management:
+This project uses [mise](https://mise.jdx.dev/) for tools and tasks. Its config, lockfile and
+the linter configs live in `.config/`; pnpm settings live in `pnpm-workspace.yaml`.
 
 - `mise run dev` - Start Vite development server
 - `mise run build` - Build for production (includes data processing and type checking)
-- `mise run process-data` - Process CSV files into JSON format
-- `mise run fmt` - Format code with oxfmt
+- `mise run process-data` - Process the XLSX file into JSON
+- `mise run fix` / `mise run fix-all` - Format and fix changed / all files with hk
+- `mise run check` / `mise run check-all` - Check changed / all files with hk
 - `mise run lint` - Lint with oxlint (type-aware)
 - `mise run lint-fix` - Lint with oxlint (type-aware, auto-fix enabled)
 - `mise run types` - Run Vue type checking only
-- `pnpm install` - Install dependencies (or `mise run install`)
+- `mise run ci` - Run what CI runs: checks, lint and build
+- `mise run install` - Install dependencies
 
-**Before committing**: Run `mise run fmt` and `mise run lint` to ensure code quality.
+**Before committing**: Run `mise run fix-all`, then `mise run check-all` and `mise run lint`.
 
 ## Data Pipeline Architecture
 
@@ -108,9 +111,9 @@ See `src/models/types.ts` for complete type definitions. Key interfaces:
 
 ## Tooling
 
-- **Build**: Vite 8 (beta)
+- **Build**: Vite 8
 - **Linting**: oxlint with TypeScript plugin and eslint-plugin-perfectionist
-- **Formatting**: oxfmt
+- **Formatting and checks**: hk, running oxfmt, rumdl, tombi, ryl, typos and jactionlint
 - **Type checking**: vue-tsc with TypeScript 5.9
 - **Package manager**: pnpm
 

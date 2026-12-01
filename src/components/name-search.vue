@@ -13,10 +13,8 @@ const isOpen = ref(false);
 const activeIndex = ref(-1);
 const inputRef = ref<HTMLInputElement | null>(null);
 
-
 let allNames: NameDataComputed[] = [];
 let loaded = false;
-
 
 async function ensureLoaded() {
   if (!loaded) {
@@ -24,7 +22,6 @@ async function ensureLoaded() {
     loaded = true;
   }
 }
-
 
 watch(query, async (value) => {
   if (value.length === 0) {
@@ -44,17 +41,14 @@ watch(query, async (value) => {
   activeIndex.value = -1;
 });
 
-
 function selectName(name: string) {
   query.value = "";
   isOpen.value = false;
   router.push(`/name/${name}`);
 }
 
-
 function onKeydown(event: KeyboardEvent) {
   if (!isOpen.value) return;
-
 
   if (event.key === "ArrowDown") {
     event.preventDefault();
@@ -75,7 +69,6 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
-
 function onBlur() {
   // Delay to allow click on dropdown item
   setTimeout(() => {
@@ -83,7 +76,6 @@ function onBlur() {
     activeIndex.value = -1;
   }, 150);
 }
-
 
 function capitalize(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);

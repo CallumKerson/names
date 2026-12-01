@@ -56,9 +56,13 @@ This runs the full pipeline: data processing → type checking → Vite build.
 ## Code Quality
 
 ```bash
-mise run fmt     # Format with oxfmt
-mise run lint    # Lint with oxlint (type-aware)
+mise run fix-all    # Format and fix every file with hk
+mise run check-all  # Check every file with hk
+mise run lint       # Lint with oxlint (type-aware)
 ```
+
+Tool versions are pinned in `.config/mise.toml` and locked in `.config/mise.lock`. Run
+`hk install` once to check each commit with hk.
 
 ## Data
 
