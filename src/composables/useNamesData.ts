@@ -7,7 +7,11 @@ import type {
   NamesYearlyDataset,
   Ranks,
 } from "@/models/types";
-import { computeNameData, computeRankings } from "@/utils/calculations";
+import {
+  computeNameData,
+  computeRankings,
+  type StatsChanges,
+} from "@/utils/calculations";
 
 let aggregatePromise: Promise<NamesDataset> | undefined;
 let allNamesPromise: Promise<NameDataComputed[]> | undefined;
@@ -31,6 +35,10 @@ function isNamesDataset(data: unknown): data is NamesDataset {
 
 function isNamesYearlyDataset(data: unknown): data is NamesYearlyDataset {
   return isObjectWithKeys(data, ["metadata", "data"]);
+}
+
+function isStatsChanges(data: unknown): data is StatsChanges {
+  return isObjectWithKeys(data, ["girls", "boys", "genderScores"]);
 }
 
 const isLoading = ref(false);
@@ -231,34 +239,21 @@ export async function getYearlyRanks(
 }
 
 /**
- * Get the full yearly dataset by loading and merging all per-letter files.
+ * Get the stats page's changes between the first and last year, which the
+ * build computes.
  */
-export async function getYearlyDataset(): Promise<NamesYearlyDataset> {
-  const indexResponse = await fetch(
-    `${import.meta.env.BASE_URL}data/yearly/index.json`,
+export async function getStatsChanges(): Promise<StatsChanges> {
+  const response = await fetch(
+    `${import.meta.env.BASE_URL}data/stats-changes.json`,
   );
-  const letters: unknown = await indexResponse.json();
-  if (!Array.isArray(letters)) {
-    throw new Error("Invalid yearly index data");
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
   }
-
-  const letterDatasets = await Promise.all(
-    letters.map((letter: string) =>
-      loadLetterFile("yearly", letter, yearlyLetterCache),
-    ),
-  );
-
-  const metadata = await getMetadata();
-  const merged: NamesYearlyDataset = {
-    data: {},
-    metadata,
-  };
-
-  for (const dataset of letterDatasets) {
-    Object.assign(merged.data, dataset.data);
+  const data = (await response.json()) as unknown;
+  if (!isStatsChanges(data)) {
+    throw new Error("Invalid stats changes data structure");
   }
-
-  return merged;
+  return data;
 }
 
 /**

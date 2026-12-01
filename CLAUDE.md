@@ -40,6 +40,9 @@ XLSX file `data/babynames1996to2024.xlsx` â†’ `scripts/process-names-data.ts` â†
   page loads)
 - **`yearly/{letter}.json`**: Per-letter yearly breakdowns (loaded on-demand for charts)
 - **`yearly-ranks/{letter}.json`**: Per-letter pre-computed yearly rankings by total count
+- **`stats-changes.json`** (~5KB): The stats page's biggest risers, fallers and gender score shifts
+  between the first and last year, computed with `computeStatsChanges()` in
+  `src/utils/calculations.ts`
 
 The processing script:
 

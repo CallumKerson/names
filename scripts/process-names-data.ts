@@ -3,11 +3,14 @@
  * - names-aggregate.json: aggregate totals for all names
  * - yearly/{letter}.json: per-letter yearly breakdowns
  * - yearly-ranks/{letter}.json: per-letter yearly rankings
+ * - stats-changes.json: the stats page's changes between the first and last year
  */
 import fs from "fs/promises";
 import path from "path";
 
 import XLSX from "xlsx";
+
+import { computeStatsChanges } from "../src/utils/calculations";
 
 interface NameRecord {
   name: string;
@@ -108,12 +111,12 @@ function mergeData(
   boysYearly: YearlyRecord,
 ): {
   aggregateData: Record<string, NameRecord>;
-  yearlyData: Record<string, Record<string, Record<number, number>>>;
+  yearlyData: YearlyRecord;
   sortedNames: string[];
 } {
   const allNames = new Set([...girlsAggregate.keys(), ...boysAggregate.keys()]);
   const aggregateData: Record<string, NameRecord> = {};
-  const yearlyData: Record<string, Record<string, Record<number, number>>> = {};
+  const yearlyData: YearlyRecord = {};
 
   for (const nameLower of allNames) {
     const displayName = nameLower.charAt(0).toUpperCase() + nameLower.slice(1);
@@ -139,7 +142,7 @@ function mergeData(
 }
 
 function computeYearlyRanks(
-  yearlyData: Record<string, Record<string, Record<number, number>>>,
+  yearlyData: YearlyRecord,
   sortedNames: string[],
 ): Record<string, Record<number, number>> {
   const allYears = new Set<number>();
@@ -195,6 +198,22 @@ function groupByLetter<T>(
   return groups;
 }
 
+/**
+ * Order names as the per-letter files list them, which decides how ties in
+ * the stats changes break.
+ */
+function inLetterOrder<T>(
+  data: Record<string, T>,
+  names: string[],
+): Record<string, T> {
+  const groups = groupByLetter(data, names);
+  const ordered: Record<string, T> = {};
+  for (const letter of [...groups.keys()].sort()) {
+    Object.assign(ordered, groups.get(letter));
+  }
+  return ordered;
+}
+
 async function writePerLetterFiles(
   dir: string,
   data: Record<string, unknown>,
@@ -212,19 +231,13 @@ async function writePerLetterFiles(
       }),
     ),
   );
-  const totalSize = sizes.reduce((sum, s) => sum + s, 0);
-
-  // Write an index file listing available letters
-  const letters = [...groups.keys()].sort();
-  await fs.writeFile(path.join(dir, "index.json"), JSON.stringify(letters));
-
-  return totalSize;
+  return sizes.reduce((sum, s) => sum + s, 0);
 }
 
 async function writeOutputFiles(
   outputDir: string,
   aggregateData: Record<string, NameRecord>,
-  yearlyData: Record<string, Record<string, Record<number, number>>>,
+  yearlyData: YearlyRecord,
   sortedNames: string[],
 ): Promise<void> {
   const metadata = {
@@ -258,10 +271,21 @@ async function writeOutputFiles(
     metadata,
   );
 
+  const statsChangesSize = await writeJsonFile(
+    path.join(outputDir, "stats-changes.json"),
+    {
+      ...computeStatsChanges({
+        data: inLetterOrder(yearlyData, sortedNames),
+        metadata,
+      }),
+    },
+  );
+
   console.log(
     `Done: aggregate ${(aggregateSize / 1024).toFixed(0)} KB, ` +
       `yearly ${(yearlySize / 1024 / 1024).toFixed(1)} MB, ` +
-      `ranks ${(yearlyRanksSize / 1024 / 1024).toFixed(1)} MB`,
+      `ranks ${(yearlyRanksSize / 1024 / 1024).toFixed(1)} MB, ` +
+      `stats changes ${(statsChangesSize / 1024).toFixed(0)} KB`,
   );
 }
 
