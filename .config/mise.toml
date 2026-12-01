@@ -1,0 +1,113 @@
+[settings]
+lockfile = true
+
+[tasks.build]
+description = "Build the site for production"
+depends = ["install", "process-data", "types"]
+run = "pnpm vite build"
+
+[tasks.check]
+description = "Run all linter and formatter checks with hk against changed files"
+run = "hk check --no-fail-fast"
+
+[tasks.check-all]
+description = "Run all linter and formatter checks with hk against all files"
+run = "hk check --all --no-fail-fast"
+
+[tasks.check-auto]
+description = "Check all files on main, or only changed files on other branches"
+run = '''
+if [ "$(git branch --show-current)" = "main" ]; then
+  mise run check-all
+else
+  mise run check-pr
+fi
+'''
+
+[tasks.check-pr]
+description = "Run all checks against files changed since main"
+run = ["git fetch origin main", "hk check --from-ref origin/main --to-ref HEAD --no-fail-fast"]
+
+[tasks.ci]
+description = "Run the checks, lint and build CI runs"
+depends = ["build", "check-auto", "lint"]
+
+[tasks.dev]
+description = "Start the Vite development server"
+depends = ["install"]
+run = "pnpm vite dev"
+
+[tasks.fix]
+description = "Fix all linter and formatter issues with hk against changed files"
+run = "hk fix --no-fail-fast"
+
+[tasks.fix-all]
+description = "Fix all linter and formatter issues with hk against all files"
+run = "hk fix --all --no-fail-fast"
+
+[tasks.install]
+description = "Install dependencies"
+run = "pnpm install"
+sources = ["package.json", "pnpm-lock.yaml"]
+
+# Type-aware oxlint needs the whole project, so it runs here rather than in hk
+[tasks.lint]
+description = "Lint the whole project with type-aware oxlint"
+depends = ["install", "types"]
+run = "oxlint --type-aware --type-check"
+
+[tasks.lint-fix]
+description = "Lint the whole project with type-aware oxlint, applying fixes"
+depends = ["install", "types"]
+run = "oxlint --type-aware --type-check --fix"
+
+[tasks.process-data]
+description = "Process the ONS spreadsheet into JSON under public/data"
+depends = ["install"]
+run = "pnpm tsx scripts/process-names-data.ts"
+sources = ["data/babynames1996to2024.xlsx", "scripts/process-names-data.ts"]
+outputs = ["public/data/names-*.json"]
+
+[tasks.types]
+description = "Type check the Vue app"
+depends = ["install"]
+run = "pnpm vue-tsc --build"
+
+[tools."aqua:owenlamont/ryl"]
+version = "0.30.0"
+
+[tools."aqua:oxc-project/oxc/oxfmt"]
+version = "0.80.0"
+
+[tools."aqua:oxc-project/oxc/oxlint"]
+version = "1.95.0"
+
+[tools.hk]
+version = "2.14.0"
+
+[tools.jactionlint]
+version = "2.6.0"
+
+[tools.node]
+version = "24.22.3"
+
+[tools."npm:oxlint-tsgolint"]
+version = "7.0.2009"
+
+[tools.pkl]
+version = "0.33.1"
+
+[tools.pnpm]
+version = "12.24.0"
+
+[tools.rumdl]
+version = "0.3.8"
+
+[tools.shellcheck]
+version = "0.11.0"
+
+[tools.tombi]
+version = "1.11.3"
+
+[tools.typos]
+version = "1.52.2"
