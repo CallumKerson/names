@@ -36,8 +36,8 @@ The project has a two-stage data architecture optimized for performance:
 XLSX file `data/babynames1996to2024.xlsx` → `scripts/process-names-data.ts` → JSON files in
 `public/data/`:
 
-- **`names-aggregate.json`** (~300KB): Contains aggregate totals for all names (used for initial
-  page loads)
+- **`names-aggregate.json`** (~2.2MB, ~320KB gzipped): Contains aggregate totals for all names (used
+  for initial page loads)
 - **`yearly/{letter}.json`**: Per-letter yearly breakdowns (loaded on-demand for charts)
 - **`yearly-ranks/{letter}.json`**: Per-letter pre-computed yearly rankings by total count
 - **`stats-changes.json`** (~5KB): The stats page's biggest risers, fallers and gender score shifts

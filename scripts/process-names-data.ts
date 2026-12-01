@@ -175,7 +175,7 @@ async function writeJsonFile(
   filePath: string,
   data: Record<string, unknown>,
 ): Promise<number> {
-  const json = JSON.stringify(data, undefined, 2);
+  const json = JSON.stringify(data);
   await fs.writeFile(filePath, json);
   return json.length;
 }
