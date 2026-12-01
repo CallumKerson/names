@@ -65,8 +65,8 @@ run = "oxlint --type-aware --type-check --fix"
 description = "Process the ONS spreadsheet into JSON under public/data"
 depends = ["install"]
 run = "pnpm tsx scripts/process-names-data.ts"
-sources = ["data/babynames1996to2024.xlsx", "scripts/process-names-data.ts"]
-outputs = ["public/data/names-*.json"]
+sources = ["data/babynames1996to2024.xlsx", "scripts/process-names-data.ts", "src/utils/calculations.ts"]
+outputs = ["public/data/names-*.json", "public/data/stats-changes.json"]
 
 [tasks.types]
 description = "Type check the Vue app"

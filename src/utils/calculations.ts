@@ -7,7 +7,7 @@ import type {
   NameDataComputed,
   NamesYearlyDataset,
   Ranks,
-} from "@/models/types";
+} from "../models/types";
 
 /**
  * Calculate gender score for a name.
@@ -296,4 +296,29 @@ export function calculateYearlyGenderScores(
   }
 
   return scores;
+}
+
+export interface StatsChanges {
+  girls: { risers: PopularityChange[]; fallers: PopularityChange[] };
+  boys: { risers: PopularityChange[]; fallers: PopularityChange[] };
+  genderScores: {
+    towardsFeminine: GenderScoreChange[];
+    towardsMasculine: GenderScoreChange[];
+    towardsNeutral: GenderScoreChange[];
+  };
+}
+
+/**
+ * Compute the stats page's changes between the first and last year. The
+ * dataset is fixed, so the build runs this once rather than every browser.
+ */
+export function computeStatsChanges(
+  yearlyData: NamesYearlyDataset,
+): StatsChanges {
+  const { startYear, endYear } = yearlyData.metadata;
+  return {
+    girls: computePopularityChanges(yearlyData, startYear, endYear, "girls"),
+    boys: computePopularityChanges(yearlyData, startYear, endYear, "boys"),
+    genderScores: computeGenderScoreChanges(yearlyData, startYear, endYear),
+  };
 }

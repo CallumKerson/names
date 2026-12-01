@@ -13,11 +13,9 @@ import {
 import { computed, onMounted, ref, shallowRef } from "vue";
 import { Line } from "vue-chartjs";
 
-import { getYearlyDataset, useNamesData } from "@/composables/useNamesData";
+import { getStatsChanges, useNamesData } from "@/composables/useNamesData";
 import type { NameDataComputed } from "@/models/types";
 import {
-  computeGenderScoreChanges,
-  computePopularityChanges,
   type GenderScoreChange,
   getFeminineNames,
   getMasculineNames,
@@ -66,23 +64,16 @@ const towardsNeutral = shallowRef<GenderScoreChange[]>([]);
 async function loadYearlyChanges() {
   yearlyLoading.value = true;
   try {
-    const yearly = await getYearlyDataset();
-    const { startYear, endYear } = yearly.metadata;
-
-    const girls = computePopularityChanges(yearly, startYear, endYear, "girls");
+    const { girls, boys, genderScores } = await getStatsChanges();
     girlsRisers.value = girls.risers;
     girlsFallers.value = girls.fallers;
-
-    const boys = computePopularityChanges(yearly, startYear, endYear, "boys");
     boysRisers.value = boys.risers;
     boysFallers.value = boys.fallers;
-
-    const scores = computeGenderScoreChanges(yearly, startYear, endYear);
-    towardsFeminine.value = scores.towardsFeminine;
-    towardsMasculine.value = scores.towardsMasculine;
-    towardsNeutral.value = scores.towardsNeutral;
+    towardsFeminine.value = genderScores.towardsFeminine;
+    towardsMasculine.value = genderScores.towardsMasculine;
+    towardsNeutral.value = genderScores.towardsNeutral;
   } catch (error) {
-    console.error("Failed to load yearly data for stats:", error);
+    console.error("Failed to load stats changes:", error);
   } finally {
     yearlyLoading.value = false;
   }

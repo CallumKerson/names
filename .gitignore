@@ -239,3 +239,4 @@ dist-ssr
 public/data/names-*.json
 public/data/yearly/
 public/data/yearly-ranks/
+public/data/stats-changes.json
