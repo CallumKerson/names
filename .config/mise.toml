@@ -83,7 +83,7 @@ version = "0.80.0"
 version = "1.95.0"
 
 [tools.hk]
-version = "2.14.0"
+version = "2.16.0"
 
 [tools.jactionlint]
 version = "2.6.0"
