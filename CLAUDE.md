@@ -116,7 +116,7 @@ See `src/models/types.ts` for complete type definitions. Key interfaces:
 
 - **Build**: Vite 8
 - **Linting**: oxlint with TypeScript plugin and eslint-plugin-perfectionist
-- **Formatting and checks**: hk, running oxfmt, rumdl, tombi, ryl, typos and jactionlint
+- **Formatting and checks**: hk, running oxfmt, rumdl, tombi, ryl, typos and arbitre
 - **Type checking**: vue-tsc with TypeScript 5.9
 - **Package manager**: pnpm
 

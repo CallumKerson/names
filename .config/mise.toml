@@ -82,11 +82,11 @@ version = "0.80.0"
 [tools."aqua:oxc-project/oxc/oxlint"]
 version = "1.95.0"
 
-[tools.hk]
-version = "2.16.0"
+[tools.arbitre]
+version = "3.1.0"
 
-[tools.jactionlint]
-version = "2.6.0"
+[tools.hk]
+version = "2.18.0"
 
 [tools.node]
 version = "24.22.3"
