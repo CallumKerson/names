@@ -94,9 +94,6 @@ version = "24.22.3"
 [tools."npm:oxlint-tsgolint"]
 version = "7.0.2009"
 
-[tools.pkl]
-version = "0.33.1"
-
 [tools.pnpm]
 version = "12.24.0"
 

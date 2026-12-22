@@ -34,8 +34,6 @@ local linters = new Mapping<String, Step> {
     glob =
       List("**/*.ts", "**/*.vue", "**/*.js", "**/*.json", "**/*.jsonc", "**/*.css", "**/*.html")
   }
-  ["pkl"] = Builtins.pkl
-  ["pkl_format"] = Builtins.pkl_format
   ["rumdl"] = Builtins.rumdl
   ["toml"] = Builtins.tombi
   ["toml_format"] = Builtins.tombi_format
