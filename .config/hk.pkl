@@ -26,6 +26,7 @@ local linters = new Mapping<String, Step> {
   ["detect_private_key"] = Builtins.detect_private_key
   ["fix_smart_quotes"] = Builtins.fix_smart_quotes
   ["arbitre"] = Builtins.arbitre
+  ["hk_validate"] = Builtins.hk_validate
   ["mixed_line_ending"] = Builtins.mixed_line_ending
   ["newlines"] = Builtins.newlines
   // oxfmt also formats Markdown, TOML and YAML; leave those to rumdl, tombi
@@ -34,8 +35,6 @@ local linters = new Mapping<String, Step> {
     glob =
       List("**/*.ts", "**/*.vue", "**/*.js", "**/*.json", "**/*.jsonc", "**/*.css", "**/*.html")
   }
-  ["pkl"] = Builtins.pkl
-  ["pkl_format"] = Builtins.pkl_format
   ["rumdl"] = Builtins.rumdl
   ["toml"] = Builtins.tombi
   ["toml_format"] = Builtins.tombi_format
